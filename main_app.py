@@ -14,15 +14,15 @@ object_message = {
   "Dining Table":"I will eat on you dinu"
 }
 
-async def stream_output():
+async def stream_output(): # this is for perceptive streaming effect
   play_message = ['Playing' ,'video', 'sit', 'tight','.','.','.']
   for word in play_message:
     print(word,end=" ",flush=True)
-    await asyncio.sleep(.3) # not like time.sleep
+    await asyncio.sleep(1) # not like time.sleep
     
     
 async def load_image_video():
-  cap = cv.VideoCapture(0)
+  cap = await asyncio.to_thread(cv.VideoCapture, 0)
   
   if  not cap.isOpened():
     print("Camera not accessable")
